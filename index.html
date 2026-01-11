@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="簡單易用的待辦事項管理應用">
+    <title>待辦事項管理</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <header>
+            <div class="header-top">
+                <div class="header-text">
+                    <h1>待辦事項管理</h1>
+                    <p class="subtitle">輕鬆管理您的日常任務</p>
+                </div>
+                <button id="theme-toggle" class="theme-toggle" aria-label="切換主題">
+                    <span class="theme-icon light-icon">☀️</span>
+                    <span class="theme-icon dark-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <section class="task-input-section" aria-label="新增任務">
+            <form id="task-form">
+                <label for="task-input" class="visually-hidden">輸入任務內容</label>
+                <input 
+                    type="text" 
+                    id="task-input" 
+                    placeholder="輸入新任務..." 
+                    aria-label="任務內容"
+                    required
+                    maxlength="200">
+                <button type="submit" class="btn btn-add" aria-label="新增任務">
+                    <span aria-hidden="true">+</span>
+                    <span>新增任務</span>
+                </button>
+            </form>
+        </section>
+
+        <section class="task-stats" aria-label="任務統計">
+            <div class="stat">
+                <span class="stat-label">總數：</span>
+                <span id="total-tasks" class="stat-value">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">完成：</span>
+                <span id="completed-tasks" class="stat-value">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">待辦：</span>
+                <span id="pending-tasks" class="stat-value">0</span>
+            </div>
+        </section>
+
+        <section class="task-list-section" aria-label="任務列表">
+            <div class="filter-buttons" role="group" aria-label="任務篩選">
+                <button class="filter-btn active" data-filter="all">全部</button>
+                <button class="filter-btn" data-filter="pending">待辦</button>
+                <button class="filter-btn" data-filter="completed">已完成</button>
+            </div>
+            
+            <ul id="task-list" class="task-list" role="list">
+                <!-- 任務項目將動態插入這裡 -->
+            </ul>
+            
+            <div id="empty-state" class="empty-state" aria-live="polite">
+                <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                </svg>
+                <p>尚無任務，請新增一個吧！</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-content">
+            <h2 id="modal-title">編輯任務</h2>
+            <form id="edit-form">
+                <label for="edit-input" class="visually-hidden">編輯任務內容</label>
+                <input 
+                    type="text" 
+                    id="edit-input" 
+                    aria-label="編輯任務內容"
+                    required
+                    maxlength="200">
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">儲存</button>
+                    <button type="button" class="btn btn-secondary" id="cancel-edit">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
